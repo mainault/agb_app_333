@@ -222,6 +222,7 @@ export default function AdminMembers() {
                   operationType: 'saveMobileAdminMember',
                   CRUD: 'delete',
                   licenceOrigine: target.licence,
+                  expectedVersion: target.row_version ?? '',
                 });
                 if (
                   response.committed !== true ||
@@ -320,6 +321,7 @@ export default function AdminMembers() {
             operationType: 'saveMobileAdminMember',
             CRUD: creating ? 'create' : 'modify',
             licenceOrigine: original?.licence ?? '',
+            expectedVersion: original?.row_version ?? '',
             ...Object.fromEntries(KEYS.map((key) => [key, fields[key] ?? ''])),
           });
           if (response.committed !== true || !response.member?.licence)

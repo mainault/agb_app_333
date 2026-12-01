@@ -10,12 +10,12 @@
     "sdkVersion": "57.0.0",
     "ios": {
       "supportsTablet": false,
-      "buildNumber": "63"
+      "buildNumber": "64"
     },
     "android": {
       "predictiveBackGestureEnabled": false,
       "package": "com.mainault.agb_app_333",
-      "versionCode": 143
+      "versionCode": 144
     },
     "web": {
       "output": "static",

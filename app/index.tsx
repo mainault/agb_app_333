@@ -44,24 +44,13 @@ import {
 } from './src/store/GlobalPropertiesManager';
 
 import { MenuItemType } from './src/types/menuTypes';
-import Constants from 'expo-constants';
+import { getAppVersion } from './src/utils/getAppVersion';
 
 import { showAlert } from './src/utils/utilities';
 import { GlobalAppVersionObject } from './src/store/GlobalStore';
-import * as Application from "expo-application";
+
 import { sendRequest } from './src/utils/api';
 
-const getAppVersion = () => {
-  if (__DEV__) {
-    return Constants.expoConfig?.version ?? "0.0.0";
-  }
-
-  return (
-    Application.nativeApplicationVersion ??
-    Constants.expoConfig?.version ??
-    "0.0.0"
-  );
-};
 
 
 const UPDATE_DISMISSED_KEY = 'update_dismissed_version';

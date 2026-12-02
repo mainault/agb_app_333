@@ -8,12 +8,12 @@ export default ({ config }) => {
       packageSuffix: '.dev',
     },
     preview: {
-      name: 'AS Golf de Baugé (Preview)',
+      name: 'AS Golf de Bauge (Preview)',
       apiUrl: 'https://masoftware.ddns.net/agbCMS/httpInterface/ClientRequest.php',
       packageSuffix: '.preview',
     },
     production: {
-      name: 'AS Golf de Baugé',
+      name: 'AS Golf de Bauge',
       apiUrl: 'https://as-golf-bauge.fr/agbCMS/httpInterface/ClientRequest.php',
       packageSuffix: '',
     },

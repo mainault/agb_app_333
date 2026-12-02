@@ -8,6 +8,7 @@ import ScreenContainer from './../src/components/ScreenContainer';
 import { getGlobalAppVersionObject, getGlobalProperties, setGlobalAsTarifs, setGlobalProperty } from '../src/store/GlobalPropertiesManager';
 import { showAlert } from '../src/utils/utilities';
 import { CompetitionClass, getCompetitionClassForRequest, getCompetitionClassFromType } from '../src/utils/competitionClass';
+import { getAppVersion } from '../src/utils/getAppVersion';
 
 
 // Définition des types
@@ -250,7 +251,7 @@ export default function ChoixCompetition() {
   return (
     <ScreenContainer
         showHeader={true}
-        appVersion={getGlobalAppVersionObject()?.latestVersion}
+        appVersion={getAppVersion()}
       >
         <View style={styles.container}>
         <TouchableOpacity

@@ -123,7 +123,7 @@ async function callBackend<T>(
 ): Promise<T> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
-  const started = Date.now();
+
   try {
     const response = await fetch(appConfig.apiUrl, {
       method: 'POST',
@@ -134,6 +134,7 @@ async function callBackend<T>(
       body: JSON.stringify(data),
       signal: controller.signal,
     });
+
     const responseText = await response.text();
     // Une erreur HTTP d’autorisation reste reconnue même si la réponse n’est pas JSON.
     if (response.status === 401 || response.status === 403) {

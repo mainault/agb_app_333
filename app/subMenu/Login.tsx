@@ -11,6 +11,7 @@ import { sendRequest } from '../src/utils/api';
 import { showAlert } from '../src/utils/utilities';
 import * as SecureStore from 'expo-secure-store';
 import { getCompetitionClassForRequest } from '../src/utils/competitionClass';
+import { getAppVersion } from '../src/utils/getAppVersion';
 
 // Fonction pour valider une adresse e-mail
 const isValidEmail = (email: string): boolean => {
@@ -166,6 +167,7 @@ const LoginScreen = () => {
       isEclectic: competitionType,
       isMobile: "1",
       support,
+      appVersion: getAppVersion(),
       list: "",
       menu: parentName,
       nbrAttempt: 1,

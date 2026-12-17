@@ -2,14 +2,14 @@
   "expo": {
     "name": "AS Golf de Bauge",
     "slug": "agb_app_333",
-    "version": "1.9.7",
+    "version": "1.9.8",
     "orientation": "default",
     "icon": "./assets/images/logo_as_transparent.png",
     "scheme": "agbapp333",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "buildNumber": "69",
+      "buildNumber": "70",
       "infoPlist": {
         "CFBundleDisplayName": "AS Golf de Baugé"
       }
@@ -17,7 +17,7 @@
     "android": {
       "predictiveBackGestureEnabled": false,
       "package": "com.mainault.agb_app_333",
-      "versionCode": 147
+      "versionCode": 148
     },
     "web": {
       "output": "static",

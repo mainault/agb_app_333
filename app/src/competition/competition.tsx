@@ -7,6 +7,8 @@ import React, {
 import {
     ActivityIndicator,
     FlatList,
+    Modal,
+    Pressable,
     RefreshControl,
     StyleSheet,
     Text,
@@ -15,10 +17,15 @@ import {
 } from "react-native";
 
 import { router } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { WebView } from "react-native-webview";
 
 import { sendRequest } from "../utils/api";
 import { showAlert } from "../utils/utilities";
 import CustomHeader from "../components/CustomHeader";
+
+const FFGOLF_RESULTS_URL =
+    "https://pages.ffgolf.org/resultats/liste-competitions/46ed0a8c7ff107fda7f5709cb78c6f94";
 
 /**
  * Représentation d'une compétition retournée par le backend.
@@ -56,6 +63,12 @@ export default function CompetitionScreen() {
 
     const [isRefreshing, setIsRefreshing] =
         useState(false);
+
+    const [showFfgolfResults, setShowFfgolfResults] =
+        useState(false);
+
+    const closeFfgolfResults = () => setShowFfgolfResults(false);
+
     /**
      * Distribue les réponses retournées par le backend.
      *
@@ -241,6 +254,17 @@ export default function CompetitionScreen() {
                 <Text style={styles.competitionTitreTitle}>
                     Compétitions
                 </Text>
+
+                <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Résultats FFGolf"
+                    onPress={() => setShowFfgolfResults(true)}
+                    style={styles.ffgolfButton}
+                >
+                    <Text style={styles.ffgolfButtonText}>
+                        Résultats FFGolf ›
+                    </Text>
+                </Pressable>
             </View>
 
             <View style={styles.competitionHeaderTitle}>
@@ -300,6 +324,36 @@ export default function CompetitionScreen() {
                     />
                 )}
             </View>
+
+            <Modal
+                visible={showFfgolfResults}
+                animationType="slide"
+                onRequestClose={closeFfgolfResults}
+            >
+                <SafeAreaView style={styles.ffgolfScreen}>
+                    <View style={styles.ffgolfHeader}>
+                        <Pressable
+                            accessibilityRole="button"
+                            accessibilityLabel="Retour aux compétitions"
+                            onPress={closeFfgolfResults}
+                            style={styles.ffgolfBackButton}
+                        >
+                            <Text style={styles.ffgolfButtonText}>‹ Retour</Text>
+                        </Pressable>
+                        <Text accessibilityRole="header" style={styles.ffgolfTitle}>
+                            Résultats ffgolf
+                        </Text>
+                    </View>
+
+                    {showFfgolfResults && (
+                        <WebView
+                            source={{ uri: FFGOLF_RESULTS_URL }}
+                            startInLoadingState
+                            setSupportMultipleWindows={false}
+                        />
+                    )}
+                </SafeAreaView>
+            </Modal>
         </View>
     );
 }
@@ -316,14 +370,23 @@ const styles = StyleSheet.create({
     },
 
     competitionHeader: {
-        marginTop: 0,
-        padding: 10,
+        minHeight: 44,
+        flexDirection: "row",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "space-between",
+        columnGap: 12,
+        paddingHorizontal: 12,
         backgroundColor: "rgb(228, 234, 240)",
         borderBottomWidth: 1,
         borderBottomColor: "#dee2e6",
-        minHeight: 44,
     },
 
+    ffgolfButton: {
+        minHeight: 44,
+        justifyContent: "center",
+        paddingHorizontal: 4,
+    },
     competitionHeaderTitle: {
         paddingVertical: 4,
         minHeight: 42,
@@ -335,6 +398,39 @@ const styles = StyleSheet.create({
         fontWeight: "700",
         textAlign: "center",
         color: "#0a7ef1",
+    },
+
+
+    ffgolfButtonText: {
+        fontSize: 16,
+        fontWeight: "600",
+        color: "#12578f",
+    },
+
+    ffgolfScreen: {
+        flex: 1,
+        backgroundColor: "#ffffff",
+    },
+
+    ffgolfHeader: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: "rgb(228, 234, 240)",
+    },
+
+    ffgolfBackButton: {
+        justifyContent: "center",
+        minHeight: 48,
+        paddingHorizontal: 12,
+        paddingVertical: 8,
+    },
+
+    ffgolfTitle: {
+        flex: 1,
+        paddingRight: 12,
+        fontSize: 18,
+        fontWeight: "700",
+        color: "#12578f",
     },
 
     legend: {
